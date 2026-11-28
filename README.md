@@ -2,23 +2,23 @@
 
 I'm a senior full-stack developer based in British Columbia, Canada, and the founder of [Novadiem Studio](https://novadiem.com). I build production web applications and tools for agent-assisted work.
 
-I've worked in software for more than 25 years and was the first developer on MyFonts.com. I design systems, write code and keep them running. My recent agent projects use durable records, isolated workspaces or review contexts, and explicit access boundaries.
+I've worked in software for more than 25 years and was the first developer on MyFonts.com. I design systems, write code and keep them running.
 
 ## Selected work
 
 ### rheoStream
 
-Self-hosted agent workflows with one Postgres database per workspace, leased background jobs and a transactional outbox. Web and MCP clients share the same service boundary. Recallatron stores memory that can be corrected and superseded, with hybrid retrieval using local embeddings. Redaction controls what reaches a model; private workspace data stays outside the public repository.
+rheoStream keeps my work records and agent memory in one self-hosted system. Recallatron holds persistent memory, Relationships keeps shared contact records, Leads tracks opportunities, Current tracks work, and Finance keeps a personal ledger. All five modules are implemented; I use Current as my daily work queue.
 
-The core and Recallatron are implemented. Leads, Current and Relationships remain stubs. Job enqueue crosses two databases without a shared transaction; a missed scheduling mark can delay work until reconciliation.
+Each workspace has its own Postgres database. Web and MCP clients use the same permission checks, and background jobs have persistent status records and retry support. The reference instance is live, with current limits documented in the repository.
 
-[Code and status](https://github.com/rheos/rheostream) · [Architecture tour](https://github.com/rheos/rheostream/blob/main/docs/architecture/code-tour.md)
+[Code and status](https://github.com/rheos/rheostream) · [Architecture tour](https://github.com/rheos/rheostream/blob/main/docs/architecture/code-tour.md) · [Design explainer](https://youtu.be/pFBLNHC59XU)
 
 ### The Bureau
 
-Multi-agent engineering with cold review in isolated contexts. Reviewers receive evidence packets without the conversation that produced the work. Artifact hashes bind responses to the reviewed files; coverage checks flag missing documents and claims to have read unstaged files. Run state, decisions and handoffs persist on disk so work can resume after an interruption.
+I use The Bureau to coordinate agents on studio projects. Specialists work in separate contexts. Reviewers get the files they need without the conversation that produced them, and checks tie each response to specific file versions. Decisions and handoffs stay on disk so interrupted work can resume.
 
-This is the internal system I use across studio projects, published for inspection. It is not a supported self-serve product and has no open-source license. The checks validate reported review coverage, not whether a model understood the evidence or reached a sound verdict.
+It's published for inspection, with its review limits documented in the repository. It has no open-source license and is not a supported self-serve product.
 
 [Code and workflow](https://github.com/Novadiem-Studio/bureau) · [Review tour](https://github.com/Novadiem-Studio/bureau/blob/main/docs/checkpoint-review-tour.md) · [Case study](https://novadiem.com/work-bureau)
 
@@ -32,11 +32,11 @@ Production software that turns recipes into Canadian nutrition labels using gove
 
 A local-food exchange using trusted relationships and mutual credit. I designed the original system and led the early development team. Later, I took over the development work and rebuilt the platform. The FOAF Ruby service implements the credit ledger; the broader protocol remains in development.
 
-[Product](https://growoperative.app) · [Protocol code](https://github.com/FOAF-Foundation/foaf-protocol-ruby) · [Case study](https://novadiem.com/work-growoperative)
+[Product](https://growoperative.app) · [Application code](https://github.com/rheos/growoperative-api) · [Protocol code](https://github.com/FOAF-Foundation/foaf-protocol-ruby) · [Case study](https://novadiem.com/work-growoperative)
 
 ## Smaller tools
 
-- [M.O.T.](https://github.com/rheos/mot) turns messages and agent activity into durable tickets with searchable history. I use it as my operations desk.
+- [M.O.T.](https://github.com/rheos/mot) was my operations desk before rheoStream. Retired in November 2026; the code remains available for inspection.
 - [gsc-mcp](https://github.com/rheos/gsc-mcp) gives agents read-only access to Google Search Console analytics and URL inspection.
 
 ## Working stack
